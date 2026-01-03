@@ -12,4 +12,11 @@ public class Patient {
     private Long id;
     private String name;
     private String age;
+
+    public Patient(String name, String age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public Patient(){}
 }
