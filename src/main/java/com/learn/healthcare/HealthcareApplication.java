@@ -2,6 +2,8 @@ package com.learn.healthcare;
 
 import com.learn.healthcare.model.Patient;
 import com.learn.healthcare.repo.PatientRepo;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -14,6 +16,9 @@ public class HealthcareApplication implements CommandLineRunner {
 	@Autowired
 	private PatientRepo patientRepo;
 
+	@PersistenceContext
+	EntityManager entityManager;
+
 	public static void main(String[] args) {
 		SpringApplication.run(HealthcareApplication.class, args);
 	}
@@ -21,12 +26,19 @@ public class HealthcareApplication implements CommandLineRunner {
 	@Override
 	@Transactional
 	public void run(String... args) throws Exception {
-        try {
-            Patient patient = new Patient("Nag", "24");
-            patientRepo.save(patient);
-            throw new RuntimeException("some random exception");
-        } catch (RuntimeException e) {
-//            throw new RuntimeException(e);
-        }
+
+		//fetching
+//		Patient patient = patientRepo.findById(202L).get();
+//		patient.setName("Ram");
+//		patientRepo.delete(patient);
+
+		Patient emPatient = new Patient();
+		entityManager.persist(emPatient);
+		emPatient.setName("Khyathi");
+
+		Patient emPatientNormal = new Patient();
+		emPatientNormal.setName("Unmanaged");
+		Patient mergedEntity = entityManager.merge(emPatientNormal);
+
     }
 }
