@@ -28,17 +28,12 @@ public class HealthcareApplication implements CommandLineRunner {
 	public void run(String... args) throws Exception {
 
 		//fetching
-//		Patient patient = patientRepo.findById(202L).get();
-//		patient.setName("Ram");
-//		patientRepo.delete(patient);
+		Patient patient = patientRepo.findById(302L).orElseThrow();
+		Patient mergedPatient = entityManager.merge(patient);
+		patient.setName("Sample");
+		mergedPatient.setName("test2");
 
-		Patient emPatient = new Patient();
-		entityManager.persist(emPatient);
-		emPatient.setName("Khyathi");
 
-		Patient emPatientNormal = new Patient();
-		emPatientNormal.setName("Unmanaged");
-		Patient mergedEntity = entityManager.merge(emPatientNormal);
 
     }
 }
