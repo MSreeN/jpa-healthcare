@@ -37,7 +37,7 @@ public class HealthcareApplication implements CommandLineRunner {
 	}
 
 	@Override
-	@Transactional
+	// @Transactional
 	public void run(String... args) throws Exception {
 
 		// fetching
@@ -63,19 +63,25 @@ public class HealthcareApplication implements CommandLineRunner {
 		Doctor doctor = new Doctor();
 		doctor.setName("doctor1");
 
+		Doctor doctor2 = new Doctor();
+		doctor.setName("doctor2");
+// Exception occurs with this code as we are trying to save doctor again with p2 using save method again which is a new transaction different from first save method from patientRepo so doctor object gets detached by the time it is added to p2.
+//Note: doctor is in transient state (diff from detached state) before first save method.
 		Patient p1 = new Patient();
 		p1.setName("p1");
 		p1.setAge("20");
 		p1.setDoctor(doctor);
-
+		patientRepo.save(p1);
+		
 		Patient p2 = new Patient();
 		p2.setName("p2");
 		p2.setAge("22");
 		p2.setDoctor(doctor);
-		List<Patient> patientList = patientRepo.saveAll(List.of(p1, p2));
-		doctorRepo.save(doctor);
+		patientRepo.save(p2);
+		// List<Patient> patientList = patientRepo.saveAll(List.of(p1, p2));
+		// doctorRepo.save(doctor);
 
 		log.info("-------------------------");
-		log.info("Patients of {} doctor is {}", doctor.getName(), patientList);
+		log.info("Patients of {} doctor is {}", doctor.getName());
 	}
 }
