@@ -12,6 +12,16 @@ public class Patient {
     @OneToOne
     @JoinColumn(name = "report_id")
     private MedicalRecord medicalRecord;
+    @ManyToOne
+    private Doctor doctor;
+
+    public Doctor getDoctor() {
+        return doctor;
+    }
+
+    public void setDoctor(Doctor doctor) {
+        this.doctor = doctor;
+    }
 
     public MedicalRecord getMedicalRecord() {
         return medicalRecord;
@@ -27,6 +37,12 @@ public class Patient {
 
     public String getName() {
         return name;
+    }
+
+    @Override
+    public String toString() {
+        return "Patient [id=" + id + ", name=" + name + ", age=" + age + ", medicalRecord=" + medicalRecord
+                + ", doctor=" + doctor + "]";
     }
 
     public void setName(String name) {
