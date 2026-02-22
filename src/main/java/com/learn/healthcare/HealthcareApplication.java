@@ -71,20 +71,23 @@ public class HealthcareApplication implements CommandLineRunner {
 		p1.setName("p11");
 		p1.setAge("20");
 		p1.setDoctor(doctor);
-		// patientRepo.save(p1);
+		patientRepo.save(p1);
 		
 		Patient p2 = new Patient();
 		p2.setName("p22");
 		p2.setAge("22");
 		p2.setDoctor(doctor);
-		// patientRepo.save(p2);
+		patientRepo.save(p2);
 		// List<Patient> patientList = patientRepo.saveAll(List.of(p1, p2));
 		doctor.setPatients(List.of(p1, p2));
 		// entityManager.persist(p2);
 		// entityManager.persist(p1);
-		doctorRepo.save(doctor);
+		// doctorRepo.save(doctor);
 
 		log.info("-------------------------");
 		log.info("Patients of {} doctor is {}", doctor.getName());
+
+		// cascade delete
+		doctorRepo.deleteById(doctorRepo.findById(19L).get().getId());
 	}
 }

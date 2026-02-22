@@ -20,6 +20,6 @@ public class Doctor {
 
   private String name;
 
-  @OneToMany(mappedBy = "doctor", cascade = CascadeType.PERSIST)
+  @OneToMany(mappedBy = "doctor", cascade = CascadeType.REMOVE)
   private List<Patient> patients;
 }
