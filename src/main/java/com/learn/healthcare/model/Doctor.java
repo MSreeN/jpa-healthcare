@@ -2,6 +2,7 @@ package com.learn.healthcare.model;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -19,6 +20,6 @@ public class Doctor {
 
   private String name;
 
-  @OneToMany
+  @OneToMany(mappedBy = "doctor", cascade = CascadeType.PERSIST)
   private List<Patient> patients;
 }

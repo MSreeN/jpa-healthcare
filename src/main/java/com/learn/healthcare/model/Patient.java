@@ -12,7 +12,8 @@ public class Patient {
     @OneToOne
     @JoinColumn(name = "report_id")
     private MedicalRecord medicalRecord;
-    @ManyToOne(cascade = CascadeType.PERSIST)
+    @ManyToOne
+    @JoinColumn(name = "doctor_id")
     private Doctor doctor;
 
     public Doctor getDoctor() {
