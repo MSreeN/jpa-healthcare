@@ -1,9 +1,6 @@
 package com.learn.healthcare.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Patient {
@@ -12,6 +9,17 @@ public class Patient {
     private Long id;
     private String name;
     private String age;
+    @OneToOne
+    @JoinColumn(name = "report_id")
+    private MedicalRecord medicalRecord;
+
+    public MedicalRecord getMedicalRecord() {
+        return medicalRecord;
+    }
+
+    public void setMedicalRecord(MedicalRecord medicalRecord) {
+        this.medicalRecord = medicalRecord;
+    }
 
     public Long getId() {
         return id;
