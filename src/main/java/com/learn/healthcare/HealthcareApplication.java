@@ -78,7 +78,7 @@ public class HealthcareApplication implements CommandLineRunner {
 		p2.setAge("22");
 		p2.setDoctor(doctor);
 		patientRepo.save(p2);
-		// List<Patient> patientList = patientRepo.saveAll(List.of(p1, p2));
+		List<Patient> patientList = patientRepo.saveAll(List.of(p1, p2));
 		doctor.setPatients(List.of(p1, p2));
 		// entityManager.persist(p2);
 		// entityManager.persist(p1);
@@ -88,6 +88,18 @@ public class HealthcareApplication implements CommandLineRunner {
 		log.info("Patients of {} doctor is {}", doctor.getName());
 
 		// cascade delete
-		doctorRepo.deleteById(doctorRepo.findById(19L).get().getId());
+		// doctorRepo.deleteById(doctorRepo.findById(19L).get().getId());
+
+		log.info("-------------------------------------------------");
+		//cascade merge
+		Doctor managedDoctor = doctorRepo.findById(1L).orElseThrow();
+
+		managedDoctor.setName("updated doctor 1");
+
+		List<Patient> managedPatients = patientRepo.findByDoctorId(managedDoctor.getId());
+
+		managedPatients.get(0).setName("Updated patient");
+		managedDoctor.setPatients(managedPatients);
+		doctorRepo.save(managedDoctor);
 	}
 }
