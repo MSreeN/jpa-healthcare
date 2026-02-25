@@ -2,10 +2,15 @@ package com.learn.healthcare;
 
 import com.learn.healthcare.model.Doctor;
 import com.learn.healthcare.model.MedicalRecord;
+import com.learn.healthcare.model.Medicine;
 import com.learn.healthcare.model.Patient;
+import com.learn.healthcare.model.Prescription;
 import com.learn.healthcare.repo.DoctorRepo;
 import com.learn.healthcare.repo.MedicalRecordRepo;
+import com.learn.healthcare.repo.MedicineRepo;
 import com.learn.healthcare.repo.PatientRepo;
+import com.learn.healthcare.repo.PrescriptionRepo;
+
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
@@ -28,6 +33,12 @@ public class HealthcareApplication implements CommandLineRunner {
 	private MedicalRecordRepo medicalRecordRepo;
 	@Autowired
 	private DoctorRepo doctorRepo;
+
+	@Autowired
+	MedicineRepo medicineRepo;
+
+	@Autowired
+	PrescriptionRepo prescriptionRepo;
 
 	@PersistenceContext
 	EntityManager entityManager;
@@ -71,14 +82,14 @@ public class HealthcareApplication implements CommandLineRunner {
 		p1.setName("p11");
 		p1.setAge("20");
 		p1.setDoctor(doctor);
-		patientRepo.save(p1);
+		// patientRepo.save(p1);
 		
 		Patient p2 = new Patient();
 		p2.setName("p22");
 		p2.setAge("22");
 		p2.setDoctor(doctor);
-		patientRepo.save(p2);
-		List<Patient> patientList = patientRepo.saveAll(List.of(p1, p2));
+		// patientRepo.save(p2);
+		// List<Patient> patientList = patientRepo.saveAll(List.of(p1, p2));
 		doctor.setPatients(List.of(p1, p2));
 		// entityManager.persist(p2);
 		// entityManager.persist(p1);
@@ -100,6 +111,31 @@ public class HealthcareApplication implements CommandLineRunner {
 
 		managedPatients.get(0).setName("Updated patient");
 		managedDoctor.setPatients(managedPatients);
-		doctorRepo.save(managedDoctor);
+		// doctorRepo.save(managedDoctor);
+
+		//ManyToMany
+
+		Medicine m1 = new Medicine();
+		m1.setName("m1");
+		Medicine m2 = new Medicine();
+		m2.setName("m4");
+		Medicine m3 = new Medicine();
+		m3.setName("m5");
+		// medicineRepo.saveAll(List.of(m1, m2, m3));
+
+		Prescription pr1 = new Prescription();
+		Prescription pr2 = new Prescription();
+		Prescription pr3 = new Prescription();
+		pr1.setMedicines(List.of(m1, m2));
+		pr2.setMedicines(List.of(m2, m3));
+		pr3.setMedicines(List.of(m1, m3));
+		// prescriptionRepo.saveAll(List.of(pr1, pr2, pr3));
+		Medicine fetchedMedicine = medicineRepo.findById(3L).get();
+		// log.info("Prescription of medicine {} is {}", fetchedMedicine.getId(), fetchedMedicine.getPrescriptions());
+
+		fetchedMedicine.getPrescriptions().forEach(ele-> System.out.println(ele.getId()));
+
+
+		
 	}
 }
